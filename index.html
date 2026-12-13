@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>رحلتي | نظام متابعة 30 يومًا</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="رحلتي">
+<style>
+:root{--bg:#10101b;--side:#171627;--panel:#1d1b2e;--panel2:#25233a;--line:#37344f;--text:#f7f4ff;--muted:#aaa6bf;--purple:#a78bfa;--pink:#e9a8f5;--green:#7ed9ad;--yellow:#f3d18b;--red:#f18e9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.65}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:var(--side);border-left:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}.logo{font-size:21px;font-weight:bold;margin:5px 8px 3px}.sublogo{font-size:11px;color:var(--muted);margin:0 8px 24px}.navlabel{font-size:11px;color:#807b9a;margin:18px 10px 7px}.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:right;border:1px solid transparent;background:transparent;color:#c9c5d9;padding:11px 12px;border-radius:12px;margin:3px 0}.nav button:hover,.nav button.active{background:#302a49;border-color:#51456f;color:white}.nav .ico{width:23px;text-align:center;font-size:17px}.sidefoot{font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:25px;padding:15px 8px}
+.main{padding:24px;max-width:1350px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.page-title{font-size:23px;font-weight:bold}.page-sub{font-size:12px;color:var(--muted)}.datechip,.chip{background:#29253d;border:1px solid #4b4265;color:#d9c9ff;padding:7px 12px;border-radius:30px;font-size:12px}
+.view{display:none}.view.active{display:block}.hero{border:1px solid #51446f;border-radius:22px;padding:23px;background:radial-gradient(circle at 12% 20%,#554075 0,transparent 34%),linear-gradient(120deg,#302649,#201e36 70%);display:grid;grid-template-columns:1fr 180px;gap:20px;align-items:center}.hero h1{font-size:30px;margin:5px 0}.hero p{color:#d3cbe5;margin:4px 0 15px}.eyebrow{font-size:12px;color:#d8c5ff}.ring{width:155px;height:155px;border-radius:50%;background:conic-gradient(var(--pink) var(--pct,0%),#504667 0);display:grid;place-items:center;position:relative;margin:auto}.ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#28223f}.ring>div{position:relative;text-align:center}.ring strong{font-size:38px;display:block;line-height:1.2}.ring small{font-size:11px;color:#d4cce5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}.card h3{margin:0 0 8px;font-size:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 11px;gap:10px}.sectionhead h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.btn{border:0;border-radius:11px;padding:10px 14px;background:linear-gradient(135deg,#a78bfa,#d6a2ef);color:#1b1730;font-weight:bold}.btn.secondary{background:#2b2940;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a2936;color:#ffdbe2;border:1px solid #754253}.btn.small{padding:7px 10px;font-size:12px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.field{width:100%;background:#12111e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin:5px 0 12px;outline:none}.field:focus{border-color:var(--purple)}textarea.field{min-height:90px;resize:vertical}label{font-size:13px;color:#ddd8ec}.habitrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);padding:11px 12px;border-radius:12px;margin:7px 0}.habitrow label{display:flex;align-items:center;gap:9px;font-weight:bold}.habitrow input,.tick input{accent-color:var(--purple);width:18px;height:18px}.progress{height:8px;background:#39354e;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{min-height:54px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:12px}.day.success{background:#203d34;border-color:#376c57;color:#bff4d8}.day.lapse{background:#452b39;border-color:#754355;color:#ffd4de}.day.today{outline:2px solid var(--pink)}.day em{font-style:normal;font-size:10px}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#302a49;color:#ddceff}.notice{border:1px solid #665338;background:#30291f;color:#f4e4bf;padding:12px;border-radius:12px;font-size:12px;margin:12px 0}.logitem{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}.logitem:last-child{border:0}.checkline{display:flex;align-items:flex-start;gap:9px;background:var(--panel2);padding:10px;border-radius:10px;margin:7px 0;font-size:13px}.checkline input{margin-top:4px;accent-color:var(--purple)}
+.modalback{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modalbox{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 60px #0008}.modalbox h3{margin:0 0 10px}.modalactions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}.mobilehead{display:none}.empty{color:var(--muted);font-size:12px;padding:10px 0}
+@media(max-width:800px){.app{display:block}.sidebar{display:none}.mobilehead{display:flex;gap:7px;overflow:auto;padding:10px;background:var(--side);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}.mobilehead button{white-space:nowrap;border:1px solid var(--line);background:#242238;color:#ddd8ec;padding:8px 10px;border-radius:10px;font-size:12px}.mobilehead button.active{background:#493c68;color:white}.main{padding:15px}.hero{grid-template-columns:1fr}.ring{width:125px;height:125px}.hero h1{font-size:24px}.stats{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.topbar{margin-bottom:14px}.page-title{font-size:19px}}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pray{display:flex;gap:6px}.pray button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#12111e;color:var(--muted)}.pray button.on{background:var(--green);border-color:var(--green);color:#10281e;font-weight:bold}
+.daynav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.daynav b{font-size:14px;text-align:center}.daynav button:disabled{opacity:.35}
+button.day{font:inherit;font-size:12px}button.day:disabled{cursor:default;opacity:.6}.day.sel{box-shadow:0 0 0 2px var(--yellow)}a.btn{text-decoration:none;display:inline-block}
+.slide{display:flex;align-items:center;gap:10px}.slide input{width:170px;height:32px;accent-color:var(--purple)}.slide output{min-width:62px;font-weight:bold}
+.tap{display:flex;align-items:center;gap:10px}.tap button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#12111e;color:var(--text);font-size:20px}.tap button.plus{background:var(--purple);border-color:var(--purple);color:#1b1730}.tap b{min-width:32px;text-align:center;font-size:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">رحلتي <span style="color:var(--pink)">✦</span></div><div class="sublogo">نظام متابعة رحلة الثلاثين يومًا</div>
+ <div class="navlabel">القائمة الرئيسية</div><nav class="nav" id="sideNav">
+  <button class="active" data-view="home"><span class="ico">⌂</span>الرئيسية</button>
+  <button data-view="daily"><span class="ico">☑</span>متابعة اليوم</button>
+  <button data-view="habits"><span class="ico">✦</span>العادات اليومية</button>
+  <button data-view="journey"><span class="ico">▦</span>خريطة الرحلة</button>
+  <button data-view="urges"><span class="ico">◉</span>الرغبات والمحفزات</button>
+  <button data-view="reviews"><span class="ico">✎</span>المراجعات الأسبوعية</button>
+  <button data-view="emergency"><span class="ico">♡</span>خطة الطوارئ</button>
+  <div class="navlabel">إدارة النظام</div>
+  <button data-view="partner"><span class="ico">♧</span>شريك المتابعة</button>
+  <button data-view="settings"><span class="ico">⚙</span>الإعدادات والنسخ الاحتياطي</button>
+ </nav>
+ <div class="sidefoot">بياناتك خاصة ومحفوظة على هذا الجهاز فقط.<br>المشاركة لا تتم إلا باختيارك.</div>
+</aside>
+<div class="mobilehead" id="mobileNav">
+ <button class="active" data-view="home">الرئيسية</button><button data-view="daily">اليوم</button><button data-view="habits">العادات</button><button data-view="journey">الرحلة</button><button data-view="urges">المحفزات</button><button data-view="reviews">المراجعة</button><button data-view="emergency">الطوارئ</button><button data-view="partner">الصديق</button><button data-view="settings">الإعدادات</button>
+</div>
+<main class="main">
+ <header class="topbar"><div><div class="page-title" id="pageTitle">الرئيسية</div><div class="page-sub">خطوات صغيرة، وتغيير حقيقي ومستمر</div></div><span class="datechip" id="todayLabel"></span></header>
+
+ <section class="view active" id="home">
+  <div class="notice" id="backupNote" hidden>بقالك أسبوع أو أكتر من غير نسخة احتياطية. <button class="btn small" onclick="exportBackup()">تصدير نسخة</button></div>
+  <div class="hero"><div><div class="eyebrow">رحلة تبدأ من اليوم · 13 ديسمبر 2026</div><h1>استعد اختيارك، يومًا بيوم.</h1><p>مش مطلوب منك تكون مثالي. المطلوب إنك تكون حاضر، صادق مع نفسك، وترجع للطريق كلما احتجت.</p><div class="btnrow"><button class="btn" onclick="go('daily')">تسجيل اليوم</button><button class="btn secondary" onclick="go('emergency')">أحتاج مساعدة الآن</button></div></div><div class="ring" id="mainRing"><div><strong id="currentDay">1</strong><small>من 30 يومًا</small></div></div></div>
+  <div class="stats"><div class="stat"><b id="streakStat">0</b><span>أيام متتالية حاليًا</span></div><div class="stat"><b id="habitStat">0%</b><span>إنجاز عادات اليوم</span></div><div class="stat"><b id="pointsStat">0</b><span>نقاطك</span></div><div class="stat"><b id="remainingStat">29</b><span>يوم متبقٍ</span></div></div>
+  <div class="grid2">
+   <div class="card"><div class="sectionhead"><h2>ملخص اليوم</h2><span class="badge" id="todayStatus">لم تسجل بعد</span></div><div class="muted">حالة الامتناع</div><div id="homeAbstinence" style="font-weight:bold;margin:4px 0 12px">لم يتم تسجيل حالة اليوم</div><div class="muted">العادات المنجزة</div><div class="progress"><i id="homeHabitBar"></i></div><div class="between"><span class="muted">تقدم عادات اليوم</span><b id="homeHabitText">0 من 8</b></div></div>
+   <div class="card"><div class="sectionhead"><h2>رسالة اليوم</h2><span>✧</span></div><p id="dailyQuote">كل مرة تختار فيها ما ينفعك بدل الاندفاع، أنت تقوي قدرتك على الاختيار.</p><div class="muted">اجعل هدف اليوم واضحًا وصغيرًا وقابلًا للتنفيذ.</div></div>
+  </div>
+  <div class="sectionhead"><h2>اختصارات سريعة</h2></div><div class="grid3"><div class="card"><h3>تسجيل رغبة</h3><p class="muted">افهم المحفز قبل أن يتكرر.</p><button class="btn secondary small" onclick="go('urges')">افتح السجل</button></div><div class="card"><h3>مراجعة أسبوعية</h3><p class="muted">تعلم من أسبوعك بدون أحكام.</p><button class="btn secondary small" onclick="go('reviews')">ابدأ المراجعة</button></div><div class="card"><h3>ملخص لصديقك</h3><p class="muted">شارك ما تختاره فقط.</p><button class="btn secondary small" onclick="go('partner')">إنشاء ملخص</button></div></div>
+ </section>
+
+ <section class="view" id="daily">
+  <div class="daynav"></div>
+  <div class="sectionhead"><h2>متابعة اليوم</h2><span class="badge" id="dailyDate"></span></div>
+  <div class="card"><h3>أولًا: حالة الامتناع</h3><p class="muted">سجل الحقيقة كما هي. لا يوجد حكم عليك هنا.</p><div class="btnrow"><button class="btn" onclick="setAbstinence('success')">✓ مرّ اليوم دون سلوك</button><button class="btn danger" onclick="setAbstinence('lapse')">تسجيل تعثّر</button><button class="btn secondary" onclick="setAbstinence('')">إلغاء التسجيل</button></div><div id="dailyStatusText" class="muted" style="margin-top:10px"></div></div>
+  <div class="card" style="margin-top:13px"><h3>ثانيًا: ملاحظة اليوم</h3><label>ما الذي سار جيدًا؟ وما الذي تحتاجه غدًا؟</label><textarea class="field" id="dayNote" placeholder="اكتب لنفسك بحرية..."></textarea><button class="btn" onclick="saveDayNote()">حفظ الملاحظة</button></div>
+  <div class="notice">التعثّر لا يمحو الأيام السابقة ولا يلغي التعلم. أوقف دائرة الاستسلام، افهم ما حدث، وارجع للخطة من اللحظة الحالية.</div>
+ </section>
+
+ <section class="view" id="habits">
+  <div class="daynav"></div>
+  <div class="sectionhead"><h2>عاداتك اليومية</h2><span class="badge">متابعة يومية</span></div><p class="muted">العلامة تعني أنك بذلت جهدًا في العادة اليوم. لا تجعل القائمة سببًا للضغط أو جلد الذات.</p>
+  <div class="card"><div class="between" style="margin-bottom:12px"><b>قائمة عاداتك</b><button class="btn" type="button" onclick="addHabit()">＋ إضافة عادة</button></div><p class="muted">يمكنك إضافة عادة جديدة أو تعديل اسم أي عادة أو حذفها. التغييرات تُحفظ على هذا الجهاز.</p><div id="habitList"></div><div class="progress"><i id="habitProgress"></i></div><div class="between"><span class="muted">إنجاز اليوم</span><b id="habitProgressText">0%</b></div></div>
+  <div class="grid2" style="margin-top:13px"><div class="card"><h3>تذكير ديني</h3><p class="muted">حافظ على الصلاة والورد بقدر استطاعتك، واجعل الرجوع إلى الله باب أمل لا باب يأس.</p></div><div class="card"><h3>تذكير سلوكي</h3><p class="muted">جهّز بديلًا عمليًا لكل وقت فراغ أو عزلة أو استخدام للهاتف بلا هدف.</p></div></div>
+ </section>
+
+ <section class="view" id="journey">
+  <div class="sectionhead"><h2>خريطة الثلاثين يومًا</h2><span class="badge">13 ديسمبر 2026 – 11 يناير 2027</span></div>
+  <div class="card"><p class="muted">الأخضر: يوم دون سلوك مسجل · الوردي: تعثّر مسجل · الرمادي: لم يسجل بعد.</p><div class="daygrid" id="calendarGrid"></div></div>
+  <div class="stats"><div class="stat"><b id="successDays">0</b><span>أيام دون سلوك</span></div><div class="stat"><b id="lapseDays">0</b><span>تعثّرات مسجلة</span></div><div class="stat"><b id="bestStreak">0</b><span>أفضل سلسلة</span></div><div class="stat"><b id="completedHabits">0</b><span>علامات العادات</span></div></div>
+  <div class="card"><h3>كيف تقرأ تقدمك؟</h3><p class="muted">العداد يعرض السلسلة الحالية، لكن الخريطة تحتفظ بتاريخك كله. هدفك هو التعلم والتقدم، وليس إثبات الكمال.</p></div>
+ </section>
+
+ <section class="view" id="urges">
+  <div class="sectionhead"><h2>سجل الرغبات والمحفزات</h2><span class="badge">للفهم لا للمحاسبة</span></div>
+  <div class="card"><h3>تسجيل موقف أو رغبة</h3><label>شدة الرغبة (1 إلى 10)</label><input class="field" type="number" min="1" max="10" id="urgeLevel" value="5"><label>المحفز</label><select class="field" id="trigger"><option>الفراغ والملل</option><option>التوتر والضغط النفسي</option><option>الوحدة والعزلة</option><option>الموبايل قبل النوم</option><option>المثيرات والسوشيال ميديا</option><option>الحزن والإحباط</option><option>رغبة مفاجئة</option><option>سبب آخر</option></select><label>كيف تعاملت مع الرغبة؟</label><select class="field" id="coping"><option>أبعدت الهاتف أو غادرت المكان</option><option>تواصلت مع شخص أثق به</option><option>خرجت للمشي أو تحركت</option><option>صلاة أو قرآن أو ذكر</option><option>أجلت الاستجابة حتى هدأت</option><option>لم أستطع مقاومتها</option></select><label>وقت الرغبة</label><input class="field" type="time" id="urgeTime"><label>ماذا حدث قبلها؟ (اختياري)</label><textarea class="field" id="urgeDetails" placeholder="المكان، الوقت، المشاعر، أو أي تفاصيل تساعدك على فهم النمط"></textarea><button class="btn" onclick="addUrge()">حفظ الموقف</button></div>
+  <div class="card" style="margin-top:13px"><h3>السجل السابق</h3><p id="insight" class="badge"></p><div id="urgeHistory" class="empty">لا توجد مواقف مسجلة.</div></div>
+ </section>
+
+ <section class="view" id="reviews">
+  <div class="sectionhead"><h2>المراجعة الأسبوعية</h2><span class="badge">وقفة تعلم وتطوير</span></div>
+  <div class="card"><p class="muted">أجب بصدق. ليس مطلوبًا أن تكون الإجابات مثالية.</p><label>ما أكثر شيء ساعدني هذا الأسبوع؟</label><textarea class="field" id="reviewWins"></textarea><label>ما المحفز أو الظرف الذي تكرر؟</label><textarea class="field" id="reviewTriggers"></textarea><label>ما التعديل العملي الذي سأجربه الأسبوع القادم؟</label><textarea class="field" id="reviewPlan"></textarea><label>ما النعمة أو الشيء الذي أشكر الله عليه؟</label><textarea class="field" id="reviewThanks"></textarea><button class="btn" onclick="saveReview()">حفظ المراجعة</button></div>
+  <div class="card" style="margin-top:13px"><h3>مراجعاتك السابقة</h3><div id="reviewHistory" class="empty">لم تحفظ مراجعات بعد.</div></div>
+ </section>
+
+ <section class="view" id="emergency">
+  <div class="sectionhead"><h2>خطة الطوارئ عند اشتداد الرغبة</h2><span class="badge">افتحها وقت الحاجة</span></div>
+  <div class="notice">لا تحاول كسب المعركة وأنت في نفس المكان وبنفس الظروف. غيّر البيئة أولًا، ثم تعامل مع الشعور.</div>
+  <div class="card" style="margin-bottom:13px"><h3>كلّم صديقك الآن</h3><div class="friend"></div></div>
+  <div class="card"><h3>خطوات عملية الآن</h3>
+   <label class="checkline"><input type="checkbox"> أضع الهاتف بعيدًا وأغادر المكان المغلق أو المنعزل.</label>
+   <label class="checkline"><input type="checkbox"> أؤجل أي استجابة 10 دقائق، وألاحظ الرغبة دون تنفيذها.</label>
+   <label class="checkline"><input type="checkbox"> أتحرك: أمشي، أتوضأ، أو أجلس في مكان مشترك.</label>
+   <label class="checkline"><input type="checkbox"> أتواصل مع صديقي أو شخص أثق به إذا احتجت.</label>
+   <label class="checkline"><input type="checkbox"> أبدأ نشاطًا واضحًا لمدة 15 دقيقة: مذاكرة أو رياضة أو قراءة.</label>
+   <label class="checkline"><input type="checkbox"> أستعين بالله وأتذكر أن الرغبة موجة وستهدأ، ولا أحتاج أن أطيعها.</label>
+  </div>
+  <div class="card" style="margin-top:13px"><h3>إذا حدث تعثّر</h3><ol class="muted"><li>أوقف السلوك، ولا أحوّل التعثر إلى استسلام لبقية اليوم.</li><li>أسجل ما سبق الموقف: شعور، وقت، مكان، جهاز أو محفز.</li><li>أغير عاملًا واحدًا في البيئة فورًا، مثل الهاتف خارج غرفة النوم.</li><li>أعود للخطة من الآن، وأطلب مساعدة مختصة إذا صار السلوك خارج السيطرة أو سبب ضيقًا شديدًا.</li></ol></div>
+ </section>
+
+ <section class="view" id="partner">
+  <div class="sectionhead"><h2>شريك المتابعة</h2><span class="badge">مشاركة باختيارك</span></div>
+  <div class="card"><h3>ملخص أسبوعي لصديقك</h3><p class="muted">التطبيق لا يتصل بصديقك ولا يرسل أي بيانات. أنت تنشئ الملخص، تراجعه، ثم تختار إرساله بنفسك.</p><label>رقم صديقك</label><input class="field" type="tel" id="phone" dir="ltr" placeholder="01xxxxxxxxx" onchange="db.phone=this.value.trim();persist()"><label>الرسالة الاختيارية</label><textarea class="field" id="partnerMessage" placeholder="مثال: محتاج منك تسألني مرة أو مرتين خلال الأسبوع عن التزامي بالخطة."></textarea><div class="btnrow"><button class="btn" onclick="buildSummary()">إنشاء الملخص</button><button class="btn secondary" onclick="shareSummary()">مشاركة</button><button class="btn secondary" onclick="copySummary()">نسخ</button></div><textarea class="field" id="summaryText" placeholder="سيظهر الملخص هنا لتراجعه قبل المشاركة..." style="margin-top:13px"></textarea><div class="notice">الملخص لا يعرض تفاصيل الرغبات أو الملاحظات الخاصة أو سجل التعثر التفصيلي. راجعه قبل الإرسال.</div></div>
+ </section>
+
+ <section class="view" id="settings">
+  <div class="sectionhead"><h2>الإعدادات والخصوصية</h2><span class="badge">محلي على جهازك</span></div>
+  <div class="grid2">
+   <div class="card"><h3>النسخ الاحتياطي</h3><p class="muted">احفظ نسخة من بياناتك في ملف JSON، واستوردها عند تغيير الجهاز أو المتصفح.</p><div class="btnrow"><button class="btn" onclick="exportBackup()">تصدير نسخة</button><label class="btn secondary" style="display:inline-block">استيراد نسخة<input type="file" id="importBackup" accept="application/json" hidden onchange="importBackupFile(event)"></label></div></div>
+   <div class="card"><h3>خصوصيتك</h3><p class="muted">كل البيانات محفوظة في تخزين المتصفح على هذا الجهاز. لا توجد قاعدة بيانات خارجية أو مزامنة سحابية أو إرسال تلقائي.</p><span class="badge">لا يوجد حساب مطلوب</span></div>
+  </div>
+  <div class="card" style="margin-top:13px"><h3>إعدادات الرحلة</h3><label>تاريخ البداية</label><input class="field" value="13 ديسمبر 2026" disabled><label>مدة البرنامج</label><input class="field" value="30 يومًا" disabled><label>الهدف</label><input class="field" id="goal" type="password" value="الالتزام بالخطة خلال مدة البرنامج" readonly><button class="btn secondary small" type="button" onclick="goal.type=goal.type==='password'?'text':'password'">إظهار / إخفاء الهدف</button><div class="notice">يمكنك مواصلة استخدام النظام بعد اليوم الثلاثين؛ لا يتم حذف بياناتك تلقائيًا.</div><button class="btn danger" onclick="clearAll()">مسح جميع البيانات من هذا الجهاز</button></div>
+ </section>
+</main></div>
+<div class="modalback" id="habitModal" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+ <div class="modalbox"><h3 id="habitModalTitle">إضافة عادة</h3><label for="habitNameInput">اسم العادة</label><input class="field" id="habitNameInput" type="text" maxlength="70" placeholder="اكتب اسم العادة هنا"><div class="modalactions"><button class="btn" type="button" onclick="saveHabitEditor()">حفظ</button><button class="btn secondary" type="button" onclick="closeHabitEditor()">إلغاء</button></div></div>
+</div>
+<script>
+const START='2026-12-13',DAYS=30;
+const DEFAULT_HABITS=[
+{id:'prayer',name:'الصلاة',type:'count',unit:'صلوات',max:5,step:1,target:5},
+{id:'mosque',name:'الصلوات في المسجد',type:'count',unit:'صلوات',max:5,step:1,target:5},
+{id:'quran',name:'ربع قرآن',type:'check'},{id:'morning',name:'أذكار الصباح',type:'check'},
+{id:'evening',name:'أذكار المساء',type:'check'},{id:'qiyam',name:'ركعتين قيام ليل',type:'check'},
+{id:'study',name:'المذاكرة',type:'hours',unit:'ساعة',step:0.5},
+{id:'social',name:'الابتعاد عن السوشيال ميديا',type:'hours',unit:'ساعة',step:0.5},
+{id:'walk',name:'تمشية ومحاسبة',type:'check'},
+{id:'gaze',name:'غض البصر',type:'count',unit:'مرات',step:1,min:0}
+];
+const titles={home:'الرئيسية',daily:'متابعة اليوم',habits:'العادات اليومية',journey:'خريطة الرحلة',urges:'الرغبات والمحفزات',reviews:'المراجعات الأسبوعية',emergency:'خطة الطوارئ',partner:'شريك المتابعة',settings:'الإعدادات والنسخ الاحتياطي'};
+const fresh=()=>({status:{},habits:{},notes:{},urges:[],reviews:[],points:0});
+let db=readDB();
+if(!Array.isArray(db.habitDefs)||!db.habitDefs.length) {
+ db.habitDefs=DEFAULT_HABITS.map(x=>({...x}));
+} else {
+ // Migrate the previous built-in habit list even when the user had renamed
+ // some defaults or the old version stored the prayers as separate entries.
+ const legacyNames=new Set([
+  'الصلاة في أوقاتها','الصلاة في وقتها','صلاة الفجر في المسجد','صلاة الظهر في المسجد','صلاة العصر في المسجد','صلاة المغرب في المسجد','صلاة العشاء في المسجد',
+  'ورد القرآن والأذكار','الرياضة والحركة','النوم والاستيقاظ المنتظم','المذاكرة والإنجاز الدراسي',
+  'تقليل استخدام الهاتف والسوشيال ميديا','تقليل استخدام الهاتف والسوشيال ميديا ميديا','التأمل ومراجعة النفس يوميًا',
+  'العلاقات الاجتماعية والابتعاد عن العزلة'
+ ]);
+ const legacyCount=db.habitDefs.filter(x=>legacyNames.has(String(x.name||'').trim())).length;
+ if(legacyCount>=5) {
+  const custom=db.habitDefs.filter(x=>!legacyNames.has(String(x.name||'').trim()));
+  const defaultIds=new Set(DEFAULT_HABITS.map(x=>x.id));
+  const customUnique=custom.filter(x=>!defaultIds.has(x.id));
+  db.habitDefs=[...DEFAULT_HABITS.map(x=>({...x})),...customUnique];
+ }
+} 
+function readDB(){try{return JSON.parse(localStorage.getItem('rahla30data')||'null')||fresh()}catch(e){return fresh()}}
+let sel=null;
+function persist(){db.points=Object.values(db.status).filter(x=>x==='success').length*5+db.urges.length;db.since=db.since||Date.now();localStorage.setItem('rahla30data',JSON.stringify(db));render()}
+function activeIdx(){return sel===null?indexNow():sel}
+function pickDay(n){if(n<0||n>indexNow())return;sel=n===indexNow()?null:n;render()}
+function openDay(n){pickDay(n);go('daily')}
+function dayKey(i){let d=new Date(START+'T12:00:00');d.setDate(d.getDate()+i);return d.toISOString().slice(0,10)}
+function indexNow(){let now=new Date();let start=new Date(START+'T00:00:00');now.setHours(0,0,0,0);return Math.max(0,Math.round((now-start)/86400000))}
+function go(id){if(!['daily','habits','journey'].includes(id)&&sel!==null){sel=null;render()}document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));pageTitle.textContent=titles[id]||'رحلتي';window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+function setAbstinence(v){let k=dayKey(activeIdx());if(v)db.status[k]=v;else delete db.status[k];persist();dailyStatusText.textContent=v==='success'?'تم تسجيل يوم دون سلوك. أحسنت الاستمرار.':v==='lapse'?'تم تسجيل التعثر. خذ نفسًا وابدأ خطوات التعافي الآن.':'تم إلغاء التسجيل.'}
+function saveDayNote(){db.notes[dayKey(activeIdx())]=dayNote.value;persist();alert('تم حفظ الملاحظة')}
+function habitDone(item,value){if(item.type==='count')return item.target?Number(value||0)>=item.target:Number(value||0)>0;if(item.type==='hours')return Number(value||0)>0;return !!value}
+function setHabit(id,v){let k=dayKey(activeIdx());db.habits[k]=db.habits[k]||{};db.habits[k][id]=!!v;persist()}
+function setHabitValue(id,value){let item=db.habitDefs.find(x=>x.id===id);if(!item)return;let n=Number(value);if(!Number.isFinite(n)||n<0)return;if(item.max!==undefined)n=Math.min(item.max,n);let k=dayKey(activeIdx());db.habits[k]=db.habits[k]||{};db.habits[k][id]=n;persist()}
+let editingHabitId=null;
+function openHabitEditor(id=null){editingHabitId=id;const item=id===null?null:db.habitDefs.find(x=>x.id===id);if(id!==null&&!item)return;habitModal.classList.add('show');habitModalTitle.textContent=item?'تعديل العادة':'إضافة عادة';habitNameInput.value=item?item.name:'';setTimeout(()=>habitNameInput.focus(),80)}
+function closeHabitEditor(){habitModal.classList.remove('show');editingHabitId=null}
+function saveHabitEditor(){let name=habitNameInput.value.trim();if(!name){alert('اكتب اسم العادة أولًا.');habitNameInput.focus();return}if(db.habitDefs.some(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase()&&x.id!==editingHabitId)){alert('هذه العادة موجودة بالفعل.');return}if(editingHabitId===null){let id='h'+Date.now().toString(36);db.habitDefs.push({id,name})}else{let item=db.habitDefs.find(x=>x.id===editingHabitId);if(!item)return;item.name=name}closeHabitEditor();persist()}
+function addHabit(){openHabitEditor()}
+function editHabit(id){openHabitEditor(id)}
+
+function deleteHabit(id){let item=db.habitDefs.find(x=>x.id===id);if(!item)return;if(!confirm('هل تريد حذف عادة «'+item.name+'»؟ سيتم حذف علامات إنجازها المسجلة أيضًا.'))return;db.habitDefs=db.habitDefs.filter(x=>x.id!==id);Object.values(db.habits).forEach(day=>{if(day){delete day[id]}});persist()}
+function addUrge(){let n=Number(urgeLevel.value);if(!n||n<1||n>10){alert('اختر شدة من 1 إلى 10');return}db.urges.unshift({date:dayKey(indexNow()),level:n,trigger:trigger.value,coping:coping.value,details:urgeDetails.value,time:urgeTime.value||new Date().toTimeString().slice(0,5)});urgeDetails.value='';urgeTime.value='';persist()}
+function saveReview(){db.reviews.unshift({date:dayKey(indexNow()),wins:reviewWins.value,triggers:reviewTriggers.value,plan:reviewPlan.value,thanks:reviewThanks.value});persist();alert('تم حفظ المراجعة الأسبوعية')}
+function currentStreak(){let c=0,n=indexNow();if(!db.status[dayKey(n)])n--;for(let i=n;i>=0;i--){let s=db.status[dayKey(i)];if(s==='success')c++;else break}return c}
+function bestStreak(){let c=0,b=0;for(let i=0;i<=Math.max(DAYS-1,indexNow());i++){if(db.status[dayKey(i)]==='success'){c++;b=Math.max(b,c)}else c=0}return b}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const dailyQuoteDefault=dailyQuote.textContent;
+function render(){
+ let t=indexNow(),i=activeIdx(),k=dayKey(i),h=db.habits[k]||{},defs=db.habitDefs||[],done=defs.filter(x=>habitDone(x,h[x.id]??h[Number(x.id)])).length,pct=defs.length?Math.round(done/defs.length*100):0,status=db.status[k];
+ todayLabel.textContent=new Date(k+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ dailyDate.textContent='اليوم '+(i+1);currentDay.textContent=t+1;mainRing.style.setProperty('--pct',Math.min(100,(t+1)/DAYS*100)+'%');remainingStat.textContent=Math.max(0,DAYS-1-t);streakStat.textContent=currentStreak();habitStat.textContent=pct+'%';pointsStat.textContent=db.points||0;
+ habitList.innerHTML=defs.map(item=>{
+  let value=h[item.id]??h[Number(item.id)]??(item.type==='check'?false:0),checked=habitDone(item,value),control='';
+  if(item.type==='count'&&item.max<=10){
+    const v=Number(value)||0;
+    control='<div class="pray" role="group" aria-label="'+esc(item.name)+'">'+Array.from({length:item.max},(_,j)=>`<button type="button" class="${j<v?'on':''}" aria-pressed="${j<v}" onclick="setHabitValue('${item.id}',${v===j+1?j:j+1})">${(j+1).toLocaleString('ar-EG')}</button>`).join('')+'</div>';
+  } else if(item.type==='hours'){
+    const v=Number(value)||0;
+    control=`<div class="slide"><input type="range" aria-label="${esc(item.name)}" min="0" max="${Math.max(12,v)}" step="0.5" value="${v}" oninput="this.nextElementSibling.textContent=this.value+' ساعة'" onchange="setHabitValue('${item.id}',this.value)"><output>${v} ساعة</output></div>`;
+  } else if(item.type==='count'&&item.max===undefined){
+    const v=Number(value)||0;
+    control=`<div class="tap"><button type="button" aria-label="نقّص واحد" onclick="setHabitValue('${item.id}',${Math.max(0,v-1)})">−</button><b>${v}</b><button type="button" class="plus" aria-label="زوّد واحد" onclick="setHabitValue('${item.id}',${v+1})">+</button></div>`;
+  } else if(item.type==='count'){
+    const max=item.max!==undefined?`max="${item.max}"`:'';
+    control=`<input class="field" aria-label="${esc(item.name)}" type="number" min="0" ${max} step="${item.step||1}" value="${Number(value)||0}" style="width:105px;margin:0;padding:7px" onchange="setHabitValue('${item.id}',this.value)"> <small class="muted">${esc(item.unit||'')}</small>`;
+  } else control=`<label><input type="checkbox" ${checked?'checked':''} onchange="setHabit('${item.id}',this.checked)"> ${esc(item.name)}</label>`;
+  let progress=item.type==='count'&&item.max!==undefined?`${Number(value)||0}/${item.max}`:item.type==='hours'?`${Number(value)||0} ${esc(item.unit)}`:checked?'تم':'لم يتم';
+  return `<div class="habitrow"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${item.type!=='count'&&item.type!=='hours'?control:`<b>${esc(item.name)}</b>${control}`}</div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="badge">${progress}</span><button class="btn secondary" type="button" onclick="editHabit('${item.id}')">تعديل</button><button class="btn secondary" type="button" onclick="deleteHabit('${item.id}')">حذف</button></div></div>`;
+ }).join('')||'<p class="muted">لا توجد عادات حاليًا. اضغط «إضافة عادة» للبدء.</p>';
+ habitProgress.style.width=pct+'%';habitProgressText.textContent=pct+'%';homeHabitBar.style.width=pct+'%';homeHabitText.textContent=done+' من '+defs.length;
+ todayStatus.textContent=status==='success'?'دون سلوك':status==='lapse'?'تعثّر':'لم تسجل';homeAbstinence.textContent=status==='success'?'تم تسجيل يوم دون سلوك':status==='lapse'?'تم تسجيل تعثّر':'لم يتم تسجيل حالة اليوم';
+ dailyStatusText.textContent=status==='success'?'تم تسجيل يوم دون سلوك.':status==='lapse'?'تم تسجيل تعثّر.': 'لم يتم تسجيل حالة اليوم.';if(dayNote.dataset.k!==k){dayNote.value=db.notes[k]||'';dayNote.dataset.k=k}
+ calendarGrid.innerHTML=Array.from({length:Math.max(DAYS,t+1)},(_,n)=>{let x=db.status[dayKey(n)]||'';return `<button type="button" class="day ${x} ${n===t?'today':''}" ${n>t?'disabled':''} onclick="openDay(${n})"><b>${n+1}</b><em>${x==='success'?'✓ دون سلوك':x==='lapse'?'تعثر':' '}</em></button>`}).join('');
+ successDays.textContent=Object.values(db.status).filter(x=>x==='success').length;lapseDays.textContent=Object.values(db.status).filter(x=>x==='lapse').length;bestStreak.textContent=bestStreak();completedHabits.textContent=Object.values(db.habits).reduce((a,x)=>a+Object.values(x).filter(Boolean).length,0);
+ urgeHistory.innerHTML=db.urges.length?db.urges.slice(0,15).map(x=>`<div class="logitem"><b>${x.date}</b> ${esc(x.time)} · شدة ${x.level}/10<br>المحفز: ${esc(x.trigger)}<br>التعامل: ${esc(x.coping)}<br><span class="muted">${esc(x.details)}</span></div>`).join(''):'لا توجد مواقف مسجلة.';
+ reviewHistory.innerHTML=db.reviews.length?db.reviews.slice(0,10).map(x=>`<div class="logitem"><b>${x.date}</b><br>ما ساعدني: ${esc(x.wins)}<br>سأغير: ${esc(x.plan)}<br>الحمد والشكر: ${esc(x.thanks)}</div>`).join(''):'لم تحفظ مراجعات بعد.';
+ document.querySelectorAll('.daynav').forEach(e=>e.innerHTML=`<button class="btn secondary small" onclick="pickDay(${i-1})" ${i===0?'disabled':''}>السابق</button><b>${i===t?'النهارده':'بتعدّل يوم فات'} · يوم ${i+1}</b><button class="btn secondary small" onclick="pickDay(${i+1})" ${i>=t?'disabled':''}>التالي</button>`);
+ const top=a=>{let c={},best='';a.forEach(v=>{c[v]=(c[v]||0)+1;if(!best||c[v]>c[best])best=v});return best};
+ let hr=top(db.urges.filter(x=>x.time).map(x=>x.time.slice(0,2)));
+ insight.hidden=!db.urges.length;insight.textContent=db.urges.length?'أكتر محفز: '+top(db.urges.map(x=>x.trigger))+(hr?' · أكتر وقت: حوالي الساعة '+hr+':00':''):'';
+ let p=String(db.phone||'').replace(/[^\d+]/g,''),wa=p.replace(/^\+|^00/,'').replace(/^0/,'20');
+ document.querySelectorAll('.friend').forEach(e=>e.innerHTML=p?`<div class="btnrow"><a class="btn" href="tel:${esc(p)}">اتصال</a><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('محتاج أكلمك دلوقتي، فاضي؟')}">واتساب</a></div>`:`<button class="btn secondary" onclick="go('partner')">أضف رقم صديقك</button>`);
+ if(document.activeElement!==phone)phone.value=db.phone||'';
+ const Q=[dailyQuoteDefault,'ابدأ بخطوة صغيرة تقدر تعملها دلوقتي.','الرغبة موجة، بتعلى وبعدين بتهدى.','تعثّر الأمس لا يقرر اختيارك النهارده.','غيّر المكان قبل ما تجادل الفكرة.','طلب المساعدة قوة مش ضعف.','نومك وأكلك وحركتك جزء من الخطة.','ربنا بابه مفتوح في كل وقت.'];
+ dailyQuote.textContent=Q[t%Q.length];
+ backupNote.hidden=!db.since||Date.now()-(db.lastBackup||db.since)<7*864e5;
+}
+function buildSummary(){let n=indexNow(),keys=[];for(let j=Math.max(0,n-6);j<=n;j++)keys.push(dayKey(j));let total=keys.filter(k=>db.status[k]==='success').length,done=db.habitDefs.filter(x=>habitDone(x,(db.habits[dayKey(n)]||{})[x.id])).length;summaryText.value=`ملخص رحلتي الأسبوعي 🌱\nأيام دون سلوك (آخر ${keys.length} أيام): ${total}\nأفضل سلسلة: ${bestStreak()} يوم\nعادات اليوم المنجزة: ${done} من ${db.habitDefs.length}\nالنقاط المكتسبة: ${db.points}\n${partnerMessage.value?'\nرسالة مني: '+partnerMessage.value:''}\n\nشكرًا لوجودك ودعمك.`}
+async function shareSummary(){if(!summaryText.value)buildSummary();let text=summaryText.value;if(navigator.share){try{await navigator.share({title:'ملخص رحلتي',text})}catch(e){}}else{copySummary()}}
+async function copySummary(){if(!summaryText.value)buildSummary();try{await navigator.clipboard.writeText(summaryText.value);alert('تم نسخ الملخص. يمكنك لصقه في رسالة لصديقك.')}catch(e){summaryText.select();document.execCommand('copy');alert('تم نسخ الملخص')}}
+function exportBackup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='rahla30-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);db.lastBackup=Date.now();persist()}
+function importBackupFile(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.status||!x.habits||!Array.isArray(x.urges))throw Error();if(confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تريد المتابعة؟')){db=x;sel=null;dayNote.dataset.k='';persist();alert('تم استيراد النسخة بنجاح')}}catch(err){alert('الملف غير صالح أو ليس نسخة احتياطية من هذا النظام.')}};r.readAsText(f)}
+function clearAll(){if(confirm('هل أنت متأكد من مسح جميع بيانات الرحلة من هذا المتصفح؟ لا يمكن التراجع.')){db=fresh();sel=null;dayNote.dataset.k='';persist();alert('تم مسح البيانات')}}
+window.addHabit=addHabit;window.editHabit=editHabit;window.deleteHabit=deleteHabit;window.saveHabitEditor=saveHabitEditor;window.closeHabitEditor=closeHabitEditor;window.setHabit=setHabit;window.setHabitValue=setHabitValue;
+db.since=db.since||Date.now();persist();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
+</body></html>
